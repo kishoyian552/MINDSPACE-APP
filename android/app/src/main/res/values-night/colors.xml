@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The launch screen's colours in dark mode. The night variant has its own
+  drawable, so the dark splash never falls back to the light background
+  (AD-14).
+-->
+<resources>
+    <color name="splash_background_top">#1B1E22</color>
+    <color name="splash_background_bottom">#121417</color>
+    <color name="splash_mark">#8FB4E3</color>
+    <color name="splash_credit">#9C968F</color>
+</resources>

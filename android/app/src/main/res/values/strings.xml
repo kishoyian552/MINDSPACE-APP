@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      The creator credit. The exact wording is fixed and must not change
+      (C8) - it is also shown in the app About section. The ampersand is
+      XML-escaped; the rendered text is exactly the exact wording.
+    -->
+    <string name="creator_credit">Designed &amp; Built by Prize</string>
+</resources>

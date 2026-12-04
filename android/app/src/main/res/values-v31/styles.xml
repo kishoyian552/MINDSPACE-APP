@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The launch theme for Android 12 and above (API 31+).
+
+  From API 31 the system draws its own splash screen and ignores
+  `android:windowBackground`, so the mark and the creator credit have to be
+  declared through the SplashScreen attributes instead. Without these the
+  system shows a bare app icon on a plain background and the signature never
+  appears (AD-14).
+
+  `android:windowSplashScreenBrandingImage` is where the creator credit
+  goes: it is the branding image the system reserves a band for at the bottom
+  of the splash screen. The credit is drawn as a separate drawable so the
+  system can position and scale it.
+-->
+<resources>
+
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_background_top</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/mindspace_mark</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/splash_credit</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/splash_background_top</item>
+    </style>
+
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+
+</resources>

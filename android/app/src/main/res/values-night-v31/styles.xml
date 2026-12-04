@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The launch theme for Android 12 and above, in dark mode.
+
+  The mark and the creator credit come from the dark variants of their
+  drawables, so both stay legible against the dark splash background (AD-14).
+-->
+<resources>
+
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_background_top</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/mindspace_mark</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/splash_credit</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/splash_background_top</item>
+    </style>
+
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+
+</resources>

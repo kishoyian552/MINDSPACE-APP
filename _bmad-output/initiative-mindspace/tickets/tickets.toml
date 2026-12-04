@@ -1,0 +1,85 @@
+# Mindspace epics, in build order.
+# Table order is build order. `id` is permanent, never reused.
+
+[[epic]]
+id = 1
+slug = "epic-app-foundation"
+title = "App foundation and design system"
+description = "A renamed Mindspace application installs on the physical phone, opens on a native splash carrying the creator signature, and renders a themed home screen built from a reusable design system of shared tokens, typography and route shell; it also owns the cross-cutting decisions every later epic builds on - the layer boundaries, the single state-management solution, the compile-time config surface and the logging policy."
+covers = ["R13", "R14", "R15", "R16", "R17"]
+after = []
+
+[[epic]]
+id = 2
+slug = "epic-notes"
+title = "Notes and local storage"
+description = "A person creates, edits, organises, searches and deletes rich-text notes on the device, and every change is durable in local SQLite with no network involved; this epic owns the entire local schema, including the outbox table the sync worker later drains and the semantic index table the AI search later queries."
+covers = ["R1", "R2", "R3", "R8"]
+after = [
+  { epic = 1, needs = "the renamed package id, Android manifest and shared design tokens" },
+  { epic = 1, needs = "the layer boundaries, the single state-management solution, the compile-time config surface and the logging policy" },
+]
+
+[[epic]]
+id = 3
+slug = "epic-cloud-account"
+title = "Cloud account and backup"
+description = "A person signs in with a Supabase-backed account, reads and writes only their own notes under Row Level Security, and finds their notes and session restored after a reinstall; this epic owns the remote note table, the RLS policies and the server-side AI and speech proxy host that later epics call."
+covers = ["R11", "R12"]
+after = [
+  { epic = 1, needs = "the renamed package id and the app routing shell" },
+  { epic = 1, needs = "the layer boundaries, the single state-management solution, the compile-time config surface and the logging policy" },
+]
+
+[[epic]]
+id = 4
+slug = "epic-offline-sync"
+title = "Offline-first synchronisation"
+description = "Every local write queues durably, drains to the cloud when connectivity returns without being repeated, and a note changed in two places resolves to an outcome that keeps both versions and tells the user which one won."
+covers = ["R9", "R10"]
+after = [
+  { epic = 1, needs = "the layer boundaries, the single state-management solution, the compile-time config surface and the logging policy" },
+  { epic = 2, needs = "the local note schema and the outbox table" },
+  { epic = 3, needs = "the authenticated identity and the RLS-protected remote mirror" },
+]
+
+[[epic]]
+id = 5
+slug = "epic-ai-intelligence"
+title = "AI intelligence"
+description = "The app summarizes a note, extracts its actionable tasks, identifies its key information, proposes tags and finds notes by meaning against the local index, with every AI result presented as a proposal the user approves or rejects."
+covers = ["R4", "R5"]
+after = [
+  { epic = 1, needs = "the layer boundaries, the single state-management solution, the compile-time config surface and the logging policy" },
+  { epic = 2, needs = "the local note schema and the semantic index table" },
+  { epic = 3, needs = "the server-side AI proxy and its auth" },
+  { epic = 4, needs = "the drained outbox, so a note is in the local index before it is queried" },
+]
+
+[[epic]]
+id = 6
+slug = "epic-voice-capture"
+title = "Voice capture"
+description = "A person speaks a thought, receives a speech-to-text transcript they can edit, and only then saves it as a note through the same repository path as a typed note, with microphone permission requested explicitly and its absence explained."
+covers = ["R6", "R7"]
+after = [
+  { epic = 1, needs = "the layer boundaries, the single state-management solution, the compile-time config surface and the logging policy" },
+  { epic = 1, needs = "the Android manifest and design tokens" },
+  { epic = 2, needs = "the note repository interface and note-creation path" },
+  { epic = 3, needs = "the server-side speech-to-text proxy and its auth" },
+]
+
+[[epic]]
+id = 7
+slug = "epic-device-hardening"
+title = "Device hardening and release readiness"
+description = "The app runs correctly on the physical phone under real use - tested, debugged, optimised for the target hardware, and signed for release without the debug key that the foundation epic sets in place."
+covers = ["R18"]
+after = [
+  { epic = 1, needs = "the debug signing config this epic replaces with a release key" },
+  { epic = 2, needs = "notes working on the phone" },
+  { epic = 3, needs = "sign-in and restore working on the phone" },
+  { epic = 4, needs = "sync draining and conflict resolution working on the phone" },
+  { epic = 5, needs = "AI proposals working on the phone" },
+  { epic = 6, needs = "voice capture working on the phone" },
+]

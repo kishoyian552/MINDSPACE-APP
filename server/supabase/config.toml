@@ -1,0 +1,14 @@
+# The Supabase project's configuration.
+#
+# `project_id` is the project's ref — the part of the project URL before
+# `.supabase.co`. It is a placeholder until a Supabase project exists; it is
+# not a secret.
+
+project_id = "YOUR-PROJECT-REF"
+
+[functions.mindspace-proxy]
+# The platform verifies the JWT before the handler runs. The handler
+# verifies it again, in code, before dispatch (AD-7). Both stay on: the
+# in-code check is the one AD-7 requires to be visible and testable, and the
+# platform check is a second gate in front of it.
+verify_jwt = true

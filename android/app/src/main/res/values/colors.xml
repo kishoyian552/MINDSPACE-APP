@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The launch screen's colours, matching the app's design tokens (AD-13, AD-14).
+
+  The splash background is a soft warm wash rather than pure white, and the
+  mark uses the brand accent.
+-->
+<resources>
+    <color name="splash_background_top">#FBF9F6</color>
+    <color name="splash_background_bottom">#EDE8E1</color>
+    <color name="splash_mark">#3A5F8A</color>
+    <color name="splash_credit">#6E6862</color>
+</resources>

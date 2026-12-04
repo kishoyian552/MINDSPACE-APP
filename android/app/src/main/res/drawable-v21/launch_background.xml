@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Mindspace launch screen for API 21 and above. The target device runs
+  Android 14, so this is the variant that is actually shown — it carries the
+  same mark and the creator credit as the base drawable (AD-14).
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="270"
+                android:startColor="@color/splash_background_top"
+                android:endColor="@color/splash_background_bottom" />
+        </shape>
+    </item>
+
+    <!-- The Mindspace mark, centred in the upper half. -->
+    <item
+        android:drawable="@drawable/mindspace_mark"
+        android:gravity="center_horizontal|center_vertical"
+        android:bottom="150dp"
+        android:width="108dp"
+        android:height="108dp" />
+
+    <!-- The creator credit, near the bottom. -->
+    <item
+        android:gravity="bottom|center_horizontal"
+        android:bottom="76dp"
+        android:left="48dp"
+        android:right="48dp">
+        <text
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:letterSpacing="0.06"
+            android:text="@string/creator_credit"
+            android:textColor="@color/splash_credit"
+            android:textSize="13sp"
+            android:fontFamily="sans-serif-light"
+            android:textStyle="italic" />
+    </item>
+
+</layer-list>

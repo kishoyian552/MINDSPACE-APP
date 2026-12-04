@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      The theme applied to the Android window while the process is starting.
+
+      It carries the Mindspace mark and the creator credit "Designed & Built
+      by Prize", so the signature is on screen during real startup — before
+      Flutter's first frame — and not faked by a Flutter widget (AD-14).
+
+      No delay is added: the app launches as soon as the engine is ready.
+    -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+    </style>
+
+    <!--
+      The theme applied once the process has started. It determines the
+      window background behind the Flutter UI while it initialises.
+    -->
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+
+</resources>
